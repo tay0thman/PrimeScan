@@ -1,0 +1,48 @@
+[workspace]
+resolver = "2"
+members = ["s2p-core", "s2p-ai", "s2p-cli", "s2p-view"]
+
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+authors = ["Tay Othman"]
+publish = false
+
+[workspace.dependencies]
+anyhow = "1"
+bytemuck = { version = "1", features = ["derive"] }
+
+clap = { version = "4.6", features = ["derive"] }
+# wgpu comes with eframe: the two must be the same version.
+eframe = { version = "0.38", default-features = false, features = ["clipboard", "default_fonts", "persistence", "wgpu"] }
+e57 = {
+ version = "0.11.15", features = ["crc32c"] }
+earcut = "0.4"
+glam = "0.34"
+laz = { version = "0.14", features = ["parallel"] }
+mimalloc = "3.7"
+png = "0.18"
+pollster = "1"
+rayon = "1.12"
+rfd = "0.18"
+wgpu = { version = "30", default-features = false, features = ["std", "parking_lot", "dx12", "vulkan", "metal", "wgsl"] }
+windows = { version = "0.62", features = [
+    "Win32_Graphics_Dxgi",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Input",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+
+serde = { version = "1", features = ["derive"] }
+# Without float_roundtrip, poses drift by a digit each time a manifest is reloaded.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[profile.release]
+debug = "line-tables-only"
+
+# Tests stream millions of points; unoptimised builds make them needlessly slow.
+[profile.dev]
+opt-level = 2

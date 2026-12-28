@@ -1,0 +1,95 @@
+//! PrimeScan engine: streams laser scans into small tiles on disk.
+//!
+//! All lengths are meters unless a name says otherwise. Nothing in this crate
+//! holds a whole point cloud in memory.
+
+#![deny(clippy::unwrap_used, clippy::expect_used)]
+
+pub mod analyze;
+mod bars;
+pub mod beams;
+mod boxes;
+pub mod building;
+mod caps;
+pub mod checks;
+pub mod clouds;
+mod columns;
+mod curved;
+mod cylinder;
+pub mod detail;
+pub mod ducts;
+pub mod edit;
+pub mod elements;
+pub mod error;
+pub mod export;
+mod faces;
+mod fit;
+pub mod fitout;
+mod floors;
+mod geom;
+pub mod gpu;
+mod ground;
+pub mod hung;
+pub mod info;
+pub mod ingest;
+mod inline;
+pub mod items;
+mod joints;
+pub mod label;
+mod lamps;
+pub mod levels;
+mod lines;
+pub mod look;
+pub mod manifest;
+mod measure;
+pub mod merge;
+pub mod mesh;
+mod near;
+pub mod normal;
+mod openings;
+mod outline;
+mod paint;
+mod parking;
+pub mod parts;
+pub mod pipes;
+mod profile;
+pub mod progress;
+pub mod project;
+mod railings;
+mod rays;
+pub mod region;
+mod rest;
+pub mod rng;
+mod route;
+mod rows;
+mod runs;
+mod sat;
+pub mod score;
+pub mod score_building;
+pub mod score_things;
+pub mod score_types;
+pub mod sizes;
+mod slabs;
+mod solid;
+pub mod spill;
+mod sprinklers;
+mod stairs;
+mod storey;
+pub mod synth;
+mod synth_ducts;
+mod synth_halls;
+mod synth_offices;
+mod synth_rooms;
+mod synth_services;
+mod synth_varied;
+pub mod thin;
+mod things;
+pub mod tile;
+mod tile_writer;
+mod trays;
+mod tubes;
+mod types;
+pub mod verify;
+mod walls;
+
+pub use error::{Error, Result};

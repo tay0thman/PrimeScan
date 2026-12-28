@@ -1,0 +1,17 @@
+[package]
+name = "s2p-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "s2p"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+mimalloc.workspace = true
+s2p-ai = { path = "../s2p-ai" }
+s2p-core = { path = "../s2p-core" }

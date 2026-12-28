@@ -1,0 +1,13 @@
+[package]
+name = "s2p-ai"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+clap.workspace = true
+png.workspace = true
+s2p-core = { path = "../s2p-core" }
+serde.workspace = true
+serde_json.workspace = true

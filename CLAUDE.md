@@ -1,0 +1,15 @@
+# PrimeScan rules
+- Read docs/HANDOFF.md first. Work one milestone at a time and stop at each gate.
+- Never load a whole cloud into memory. Stream it and keep peak RAM under 8 GB.
+- Rust: no `unwrap()` in library code. Run `cargo fmt`, `cargo clippy` and `cargo test` before calling work done.
+- All stored and internal units are meters. Convert only at the edges: the Revit importer (feet) and the viewer display (feet and inches by default, metric as an option).
+- elements.json is the only link between the engine and the importers. Bump schema_version on any change.
+- Never overwrite a measured size with a nominal one. Flag inferred geometry.
+- Python importers: Python 3.9 compatible, start with `#! python3`, then `# -*- coding: utf-8 -*-`, then `# Author: Tay Othman`.
+- Revit code uses the standard Revit API only. Do not import pyRevit.
+- The Revit importer runs through the MCP server of pyRevit. Do not use Rhino.Inside.Revit.
+- Only use scans marked Cleared in testdata/SOURCES.md. If a scan is not listed, stop and ask.
+- Never commit scan files or client data, and never name a client or project in code, tests, logs or commits.
+- Do not open or extract photos embedded in an E57 unless that scan is cleared.
+- Tests use generated E57 files.
+- Prefer small, targeted changes over rewrites.

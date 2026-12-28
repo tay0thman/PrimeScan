@@ -1,0 +1,36 @@
+# Build output
+/target
+/.cargo/config.toml
+__pycache__/
+
+# Scans and anything derived from them never go into git
+*.[eE]57
+*.[lL][aA][sS]
+*.[lL][aA][zZ]
+*.[pP][lL][yY]
+*.[pP][cC][dD]
+*.[pP][tT][sS]
+*.[pP][tT][xX]
+*.[xX][yY][zZ]
+*.[cC][sS][vV]
+*.[aA][sS][cC]
+*.[rR][cC][pPsS]
+*.s2pspill
+*.s2ptile
+*.s2plabel
+*.s2pthin
+/_test_Pointcloud*/
+/work
+
+# Saved projects
+elements*.json
+levels.json
+manifest.json
+removed.json
+reviewed.json
+unclear.json
+*.sat
+*.3dm
+*.rvt
+
+desktop.ini
